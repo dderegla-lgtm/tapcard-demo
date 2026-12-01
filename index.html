@@ -25,14 +25,18 @@
 <div class="notch"></div><div class="cover"></div><div class="avatar" id="previewAvatar">DD</div>
 <div class="pname" id="previewName">Joey Garuda</div><div class="role" id="previewRole">Chief Executive Officer</div><div class="company" id="previewCompany">JU ICHI</div>
 <p class="bio" id="previewBio">Designing connected spaces and technology experiences for modern homes and businesses.</p>
-<div style="display:flex;gap:9px;margin:12px 0;align-items:center">
-<a id="previewWebsite" aria-label="Website" href="https://juichi.ph" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#172019;display:grid;place-items:center;font-size:14px;font-weight:900">↗</a>
-<a id="previewFacebook" aria-label="Facebook" href="#" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#1877f2;display:grid;place-items:center;font-size:15px;font-weight:900">f</a>
-<a id="previewInstagram" aria-label="Instagram" href="#" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#b43b83;display:grid;place-items:center;font-size:14px;font-weight:900">◎</a>
-<a id="previewWhatsapp" aria-label="WhatsApp" href="#" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#159b55;display:grid;place-items:center;font-size:14px;font-weight:900">◉</a>
-<a id="previewLinkedin" aria-label="LinkedIn" href="#" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#0a66c2;display:grid;place-items:center;font-size:13px;font-weight:900">in</a>
+<div class="profile-socials" style="display:flex;gap:9px;margin:14px 0;align-items:center;flex-wrap:wrap">
+<a id="previewWebsite" aria-label="Website" title="Website" target="_blank" rel="noopener" href="https://juichi.pages.dev/" style="width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#172019;display:grid;place-items:center;font-size:17px;font-weight:900">↗</a>
+<a id="previewFacebook" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener" href="https://www.facebook.com/share/1TMTwA2CHL/" style="width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#1877f2;display:grid;place-items:center;font-size:18px;font-weight:900">f</a>
+<a id="previewInstagram" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener" href="https://www.instagram.com/johndernat?dmpr=eGJ5NW5hZG1jcWp2" style="width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#b43b83;display:grid;place-items:center;font-size:19px;font-weight:900">◎</a>
+<a id="previewWhatsapp" aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noopener" href="https://wa.me/639693118681" style="width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#159b55;display:grid;place-items:center;font-size:18px;font-weight:900">◉</a>
+<a id="previewViber" aria-label="Viber" title="Viber" href="viber://chat?number=%2B639693118681" style="width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#665cac;display:grid;place-items:center;font-size:17px;font-weight:900">V</a>
 </div>
-<a class="save" href="connect.html#exchange" style="text-decoration:none">Share your contact with Joey ↗</a>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 9px">
+<a id="websiteAction" class="save" target="_blank" rel="noopener" href="https://juichi.pages.dev/" style="text-decoration:none;margin:0;background:#e7ebe4;color:#172019">Visit Website ↗</a>
+<a id="callAction" class="save" href="tel:+639693118681" style="text-decoration:none;margin:0;background:#e7ebe4;color:#172019">Call Me ☎</a>
+</div>
+<a class="save" href="connect.html#exchange" style="text-decoration:none;margin-top:9px">Share your contact with Joey ↗</a>
 </div>
 <div><div class="featurelist"><div class="feat"><div class="ico">NFC</div><div><b>One tap to your profile</b><small>Your contact details and professional identity are presented in one place.</small></div></div><div class="feat"><div class="ico">QR</div><div><b>Works with QR too</b><small>Share your profile even when someone doesn't have NFC enabled.</small></div></div><div class="feat"><div class="ico">↔</div><div><b>Exchange goes to its own page</b><small>Visitors can choose to share their details back through Smart Exchange.</small></div></div></div></div>
 </div>
@@ -45,16 +49,16 @@
 <div class="field"><label>Full name</label><input id="editName" value="Joey Garuda"></div>
 <div class="field"><label>Professional title</label><input id="editRole" value="Chief Executive Officer"></div>
 <div class="field"><label>Company</label><input id="editCompany" value="JU ICHI"></div>
-<div class="field"><label>Website</label><input id="editWebsite" placeholder="https://yourwebsite.com"></div>
+<div class="field"><label>Website</label><input id="editWebsite" value="https://juichi.pages.dev/" placeholder="https://yourwebsite.com"></div>
 </div>
 <div class="field"><label>Short introduction</label><textarea id="editBio">Designing connected spaces and technology experiences for modern homes and businesses.</textarea></div>
 <div class="two">
 <div class="field"><label>Phone</label><input id="editPhone" placeholder="+63 9XX XXX XXXX"></div>
 <div class="field"><label>Email</label><input id="editEmail" type="email" placeholder="you@example.com"></div>
-<div class="field"><label>Facebook URL</label><input id="editFacebook" placeholder="https://facebook.com/yourname"></div>
-<div class="field"><label>Instagram URL</label><input id="editInstagram" placeholder="https://instagram.com/yourname"></div>
-<div class="field"><label>WhatsApp number</label><input id="editWhatsapp" placeholder="639XXXXXXXXX"></div>
-<div class="field"><label>LinkedIn URL</label><input id="editLinkedin" placeholder="https://linkedin.com/in/yourname"></div>
+<div class="field"><label>Facebook URL</label><input id="editFacebook" value="https://www.facebook.com/share/1TMTwA2CHL/" placeholder="https://facebook.com/yourname"></div>
+<div class="field"><label>Instagram URL</label><input id="editInstagram" value="https://www.instagram.com/johndernat?dmpr=eGJ5NW5hZG1jcWp2" placeholder="https://instagram.com/yourname"></div>
+<div class="field"><label>WhatsApp number</label><input id="editWhatsapp" value="09693118681" placeholder="639XXXXXXXXX"></div>
+<div class="field"><label>Viber number</label><input id="editViber" value="09693118681" placeholder="09XXXXXXXXX"></div><div class="field"><label>LinkedIn URL</label><input id="editLinkedin" placeholder="https://linkedin.com/in/yourname"></div>
 </div>
 <div class="field"><label>Profile photo</label><input id="editPhoto" type="file" accept="image/*"><span class="hint">Choose a portrait to replace the initials in the phone preview.</span></div>
 <p class="hint">This is a front-end preview. Your profile details are not yet saved to a live TAPCARD account.</p>
@@ -84,13 +88,13 @@ function syncTapcardPreview(){
  byId("previewBio").textContent=byId("editBio").value;
  const initials=name.split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
  const av=byId("previewAvatar"); if(!av.querySelector("img"))av.textContent=initials;
- byId("previewWebsite").href=validLink(byId("editWebsite").value);
+ byId("previewWebsite").href=validLink(byId("editWebsite").value);\n byId("websiteAction").href=validLink(byId("editWebsite").value);\n const phone=byId("editPhone").value.trim()||"09693118681"; const digits=phone.replace(/\\D/g,""); const intl=digits.startsWith("0")?"63"+digits.slice(1):digits.startsWith("63")?digits:digits; byId("callAction").href="tel:+"+intl;
  byId("previewFacebook").href=validLink(byId("editFacebook").value);
  byId("previewInstagram").href=validLink(byId("editInstagram").value);
  const wa=byId("editWhatsapp").value.replace(/\D/g,"");
- byId("previewWhatsapp").href=wa?"https://wa.me/"+wa:"#";
+ byId("previewWhatsapp").href=wa?"https://wa.me/"+(wa.startsWith("0")?"63"+wa.slice(1):wa):"#";\n const vb=byId("editViber").value.replace(/\\D/g,""); byId("previewViber").href=vb?"viber://chat?number=%2B"+(vb.startsWith("0")?"63"+vb.slice(1):vb):"#";
  byId("previewLinkedin").href=validLink(byId("editLinkedin").value);
 }
-["editName","editRole","editCompany","editWebsite","editBio","editPhone","editEmail","editFacebook","editInstagram","editWhatsapp","editLinkedin"].forEach(id=>byId(id).addEventListener("input",syncTapcardPreview));
+["editName","editRole","editCompany","editWebsite","editBio","editPhone","editEmail","editFacebook","editInstagram","editWhatsapp","editViber","editLinkedin"].forEach(id=>byId(id).addEventListener("input",syncTapcardPreview));
 byId("editPhoto").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{byId("previewAvatar").innerHTML='<img alt="Profile photo preview" src="'+reader.result+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'};reader.readAsDataURL(f)});
 </script></body></html>
