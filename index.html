@@ -22,19 +22,42 @@
 <div class="head"><div><div class="eyebrow">Your TAPCARD profile</div><h2>Your details, ready<br>when someone taps.</h2></div><p>This is the profile people see when they tap your NFC card or scan your QR code.</p></div>
 <div class="grid2" style="align-items:center">
 <div class="phone" style="max-width:330px">
-<div class="notch"></div><div class="cover"></div><div class="avatar">DD</div>
-<div class="pname">Derrick Deregla</div><div class="role">AV &amp; Technology Systems Specialist</div><div class="company">JU ICHI</div>
-<p class="bio">Designing connected spaces and technology experiences for modern homes and businesses.</p>
+<div class="notch"></div><div class="cover"></div><div class="avatar" id="previewAvatar">DD</div>
+<div class="pname" id="previewName">Derrick Deregla</div><div class="role" id="previewRole">AV &amp; Technology Systems Specialist</div><div class="company" id="previewCompany">JU ICHI</div>
+<p class="bio" id="previewBio">Designing connected spaces and technology experiences for modern homes and businesses.</p>
 <div style="display:flex;gap:9px;margin:12px 0;align-items:center">
-<a aria-label="Website" href="https://juichi.ph" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#172019;display:grid;place-items:center;font-size:14px;font-weight:900">↗</a>
-<a aria-label="Facebook" href="#" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#1877f2;display:grid;place-items:center;font-size:15px;font-weight:900">f</a>
-<a aria-label="Instagram" href="#" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#b43b83;display:grid;place-items:center;font-size:14px;font-weight:900">◎</a>
-<a aria-label="WhatsApp" href="#" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#159b55;display:grid;place-items:center;font-size:14px;font-weight:900">◉</a>
-<a aria-label="LinkedIn" href="#" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#0a66c2;display:grid;place-items:center;font-size:13px;font-weight:900">in</a>
+<a id="previewWebsite" aria-label="Website" href="https://juichi.ph" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#172019;display:grid;place-items:center;font-size:14px;font-weight:900">↗</a>
+<a id="previewFacebook" aria-label="Facebook" href="#" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#1877f2;display:grid;place-items:center;font-size:15px;font-weight:900">f</a>
+<a id="previewInstagram" aria-label="Instagram" href="#" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#b43b83;display:grid;place-items:center;font-size:14px;font-weight:900">◎</a>
+<a id="previewWhatsapp" aria-label="WhatsApp" href="#" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#159b55;display:grid;place-items:center;font-size:14px;font-weight:900">◉</a>
+<a id="previewLinkedin" aria-label="LinkedIn" href="#" style="width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid #dfe4dd;color:#0a66c2;display:grid;place-items:center;font-size:13px;font-weight:900">in</a>
 </div>
 <a class="save" href="connect.html#exchange" style="text-decoration:none">Share your contact with Derrick ↗</a>
 </div>
 <div><div class="featurelist"><div class="feat"><div class="ico">NFC</div><div><b>One tap to your profile</b><small>Your contact details and professional identity are presented in one place.</small></div></div><div class="feat"><div class="ico">QR</div><div><b>Works with QR too</b><small>Share your profile even when someone doesn't have NFC enabled.</small></div></div><div class="feat"><div class="ico">↔</div><div><b>Exchange goes to its own page</b><small>Visitors can choose to share their details back through Smart Exchange.</small></div></div></div></div>
+</div>
+</section>
+
+<section class="section" id="profileEditor">
+<div class="head"><div><div class="eyebrow">Customize your profile</div><h2>Populate your TAPCARD.</h2></div><p>Fill in your details below. The phone preview above updates as you type.</p></div>
+<div class="panel">
+<div class="two">
+<div class="field"><label>Full name</label><input id="editName" value="Derrick Deregla"></div>
+<div class="field"><label>Professional title</label><input id="editRole" value="AV &amp; Technology Systems Specialist"></div>
+<div class="field"><label>Company</label><input id="editCompany" value="JU ICHI"></div>
+<div class="field"><label>Website</label><input id="editWebsite" placeholder="https://yourwebsite.com"></div>
+</div>
+<div class="field"><label>Short introduction</label><textarea id="editBio">Designing connected spaces and technology experiences for modern homes and businesses.</textarea></div>
+<div class="two">
+<div class="field"><label>Phone</label><input id="editPhone" placeholder="+63 9XX XXX XXXX"></div>
+<div class="field"><label>Email</label><input id="editEmail" type="email" placeholder="you@example.com"></div>
+<div class="field"><label>Facebook URL</label><input id="editFacebook" placeholder="https://facebook.com/yourname"></div>
+<div class="field"><label>Instagram URL</label><input id="editInstagram" placeholder="https://instagram.com/yourname"></div>
+<div class="field"><label>WhatsApp number</label><input id="editWhatsapp" placeholder="639XXXXXXXXX"></div>
+<div class="field"><label>LinkedIn URL</label><input id="editLinkedin" placeholder="https://linkedin.com/in/yourname"></div>
+</div>
+<div class="field"><label>Profile photo</label><input id="editPhoto" type="file" accept="image/*"><span class="hint">Choose a portrait to replace the initials in the phone preview.</span></div>
+<p class="hint">This is a front-end preview. Your profile details are not yet saved to a live TAPCARD account.</p>
 </div>
 </section>
 
@@ -49,21 +72,25 @@
 
 <section class="cta"><div class="eyebrow">TAPCARD · Product direction</div><h2>Don't lose the connection.</h2><p>Share your identity. Capture the relationship. Remember the conversation. Follow through.</p><div class="actions" style="justify-content:center"><a class="btn primary" href="#exchange">Try Smart Exchange</a><a class="btn" href="#network">View contact manager</a></div></section>
 <footer class="footer"><div>© TAPCARD · Interactive product prototype</div><div>Beyond the introduction.</div></footer></main><div class="toast" id="toast"></div>
+
 <script>
-const $=id=>document.getElementById(id);let profile={};let activeFilter='all';const KEY='tapcard-demo-contacts-v2';
-function notify(s){let t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>t.classList.remove('show'),2400)}
-function safeUrl(v){try{let u=new URL(v);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
-function updateProfile(shouldPreview=true){profile={name:$('inName').value.trim()||'Your Name',role:$('inRole').value.trim(),company:$('inCompany').value.trim(),bio:$('inBio').value.trim(),phone:$('inPhone').value.trim(),email:$('inEmail').value.trim(),website:safeUrl($('inWebsite').value.trim()),facebook:safeUrl($('inFacebook').value.trim()),instagram:safeUrl($('inInstagram').value.trim()),whatsapp:$('inWhatsapp').value.replace(/\D/g,''),viber:$('inViber').value.replace(/\D/g,''),linkedin:safeUrl($('inLinkedin').value.trim())};$('pname').textContent=profile.name;$('prole').textContent=profile.role;$('pcompany').textContent=profile.company;$('pbio').textContent=profile.bio;$('avatar').textContent=profile.name.split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();let items=[];if(profile.website)items.push(['Website',profile.website]);if(profile.phone)items.push(['Call','tel:'+profile.phone.replace(/[^+\d]/g,'')]);if(profile.email)items.push(['Email','mailto:'+profile.email]);if(profile.facebook)items.push(['Facebook',profile.facebook]);if(profile.instagram)items.push(['Instagram',profile.instagram]);if(profile.whatsapp)items.push(['WhatsApp','https://wa.me/'+profile.whatsapp]);if(profile.viber)items.push(['Viber','viber://chat?number=%2B'+profile.viber]);if(profile.linkedin)items.push(['LinkedIn',profile.linkedin]);$('profileLinks').innerHTML=items.length?items.map(x=>'<a class="link" href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+' <span>↗</span></a>').join(''):'<a class="link" href="#profileSetup">Add your contact and social links <span>↗</span></a>';notify('Profile preview updated');if(shouldPreview){let preview=$('phonePreview');preview.scrollIntoView({behavior:'smooth',block:'center'});preview.classList.remove('preview-focus');void preview.offsetWidth;preview.classList.add('preview-focus');setTimeout(()=>preview.classList.remove('preview-focus'),2500)}}
-function escV(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
-function saveVCard(e){if(e)e.preventDefault();if(!profile.name)updateProfile();let lines=['BEGIN:VCARD','VERSION:3.0','FN:'+escV(profile.name),'N:'+escV(profile.name)+';;;;'];if(profile.role)lines.push('TITLE:'+escV(profile.role));if(profile.company)lines.push('ORG:'+escV(profile.company));if(profile.phone)lines.push('TEL;TYPE=CELL:'+profile.phone);if(profile.email)lines.push('EMAIL;TYPE=INTERNET:'+profile.email);if(profile.website)lines.push('URL:'+profile.website);if(profile.bio)lines.push('NOTE:'+escV(profile.bio));lines.push('END:VCARD');let blob=new Blob([lines.join('\r\n')],{type:'text/vcard;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(profile.name||'tapcard-contact').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.vcf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Contact downloaded')}
-$('saveContact').addEventListener('click',saveVCard);
-function loadContacts(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return []}}
-function storeContacts(c){localStorage.setItem(KEY,JSON.stringify(c))}
-function seed(){let c=loadContacts();if(!c.length){c=[{id:1,name:'Alex Morgan',company:'Meridian Properties',email:'alex@example.com',phone:'',reason:'Potential project',note:'Met at the property networking event. Interested in a residential technology proposal.',tag:'Opportunity',follow:'2026-12-03',created:Date.now()},{id:2,name:'Sofia Reyes',company:'Studio Reyes',email:'sofia@example.com',phone:'',reason:'Partnership',note:'Architect. Discuss possible collaboration on upcoming projects.',tag:'Partner',follow:'2026-12-02',created:Date.now()-1000},{id:3,name:'Marco Villanueva',company:'Northstar Systems',email:'marco@example.com',phone:'',reason:'General networking',note:'Met through a mutual supplier.',tag:'Networking',follow:'',created:Date.now()-2000}];storeContacts(c)}}
-function renderContacts(){let c=loadContacts(),q=$('searchContacts').value.toLowerCase();let filtered=c.filter(x=>(activeFilter==='all'||(activeFilter==='follow'&&x.follow)||(activeFilter==='opportunity'&&x.tag==='Opportunity'))&&[x.name,x.company,x.email,x.note,x.tag].join(' ').toLowerCase().includes(q));$('contactList').innerHTML=filtered.length?filtered.map(x=>'<div class="contact"><div class="initial">'+x.name.split(/\s+/).slice(0,2).map(y=>y[0]||'').join('').toUpperCase()+'</div><div><b>'+escapeHtml(x.name)+'</b><small>'+escapeHtml(x.company||x.email)+' · '+escapeHtml(x.reason||'Connection')+'</small><small>'+escapeHtml(x.note||'No meeting notes yet')+'</small>'+(x.follow?'<small>Follow up: '+escapeHtml(x.follow)+'</small>':'')+'<span class="pill">'+escapeHtml(x.tag||'Networking')+'</span></div><button onclick="editContact('+x.id+')">Notes / follow-up</button></div>').join(''):'<p class="muted">No matching connections yet. Try Smart Exchange above.</p>';$('statContacts').textContent=c.length;$('statFollow').textContent=c.filter(x=>x.follow).length;$('statProjects').textContent=c.filter(x=>x.tag==='Opportunity').length}
-function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-$('exchangeForm').addEventListener('submit',e=>{e.preventDefault();let c=loadContacts(),x={id:Date.now(),name:$('exName').value.trim(),company:$('exCompany').value.trim(),email:$('exEmail').value.trim(),phone:$('exPhone').value.trim(),reason:$('exReason').value,note:'New connection — add context from your conversation.',tag:$('exReason').includes('project')||$('exReason').includes('quotation')?'Opportunity':'Networking',follow:'',created:Date.now()};c.unshift(x);storeContacts(c);e.target.reset();renderContacts();notify('New connection added to your network');$('network').scrollIntoView({behavior:'smooth'})});
-function editContact(id){let c=loadContacts(),x=c.find(y=>y.id===id);if(!x)return;let note=prompt('Meeting notes for '+x.name+':',x.note||'');if(note===null)return;x.note=note;let follow=prompt('Follow-up date (YYYY-MM-DD), or leave blank:',x.follow||'');if(follow===null)return;x.follow=follow.trim();let tag=prompt('Tag (Opportunity, Partner, Networking, Client):',x.tag||'Networking');if(tag===null)return;x.tag=tag.trim()||'Networking';storeContacts(c);renderContacts();notify('Connection updated')}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;renderContacts()}));$('searchContacts').addEventListener('input',renderContacts);
-seed();renderContacts();updateProfile(false);
+const byId=id=>document.getElementById(id);
+function validLink(v){try{const u=new URL(v);return (u.protocol==="https:"||u.protocol==="http:")?u.href:"#"}catch{return "#"}}
+function syncTapcardPreview(){
+ const name=byId("editName").value.trim()||"Your Name";
+ byId("previewName").textContent=name;
+ byId("previewRole").textContent=byId("editRole").value;
+ byId("previewCompany").textContent=byId("editCompany").value;
+ byId("previewBio").textContent=byId("editBio").value;
+ const initials=name.split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
+ const av=byId("previewAvatar"); if(!av.querySelector("img"))av.textContent=initials;
+ byId("previewWebsite").href=validLink(byId("editWebsite").value);
+ byId("previewFacebook").href=validLink(byId("editFacebook").value);
+ byId("previewInstagram").href=validLink(byId("editInstagram").value);
+ const wa=byId("editWhatsapp").value.replace(/\D/g,"");
+ byId("previewWhatsapp").href=wa?"https://wa.me/"+wa:"#";
+ byId("previewLinkedin").href=validLink(byId("editLinkedin").value);
+}
+["editName","editRole","editCompany","editWebsite","editBio","editPhone","editEmail","editFacebook","editInstagram","editWhatsapp","editLinkedin"].forEach(id=>byId(id).addEventListener("input",syncTapcardPreview));
+byId("editPhoto").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{byId("previewAvatar").innerHTML='<img alt="Profile photo preview" src="'+reader.result+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'};reader.readAsDataURL(f)});
 </script></body></html>
