@@ -78,23 +78,75 @@
 <footer class="footer"><div>© TAPCARD · Interactive product prototype</div><div>Beyond the introduction.</div></footer></main><div class="toast" id="toast"></div>
 
 <script>
-const byId=id=>document.getElementById(id);
-function validLink(v){try{const u=new URL(v);return (u.protocol==="https:"||u.protocol==="http:")?u.href:"#"}catch{return "#"}}
-function syncTapcardPreview(){
- const name=byId("editName").value.trim()||"Your Name";
- byId("previewName").textContent=name;
- byId("previewRole").textContent=byId("editRole").value;
- byId("previewCompany").textContent=byId("editCompany").value;
- byId("previewBio").textContent=byId("editBio").value;
- const initials=name.split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
- const av=byId("previewAvatar"); if(!av.querySelector("img"))av.textContent=initials;
- byId("previewWebsite").href=validLink(byId("editWebsite").value);\n byId("websiteAction").href=validLink(byId("editWebsite").value);\n const phone=byId("editPhone").value.trim()||"09693118681"; const digits=phone.replace(/\\D/g,""); const intl=digits.startsWith("0")?"63"+digits.slice(1):digits.startsWith("63")?digits:digits; byId("callAction").href="tel:+"+intl;
- byId("previewFacebook").href=validLink(byId("editFacebook").value);
- byId("previewInstagram").href=validLink(byId("editInstagram").value);
- const wa=byId("editWhatsapp").value.replace(/\D/g,"");
- byId("previewWhatsapp").href=wa?"https://wa.me/"+(wa.startsWith("0")?"63"+wa.slice(1):wa):"#";\n const vb=byId("editViber").value.replace(/\\D/g,""); byId("previewViber").href=vb?"viber://chat?number=%2B"+(vb.startsWith("0")?"63"+vb.slice(1):vb):"#";
- byId("previewLinkedin").href=validLink(byId("editLinkedin").value);
-}
-["editName","editRole","editCompany","editWebsite","editBio","editPhone","editEmail","editFacebook","editInstagram","editWhatsapp","editViber","editLinkedin"].forEach(id=>byId(id).addEventListener("input",syncTapcardPreview));
-byId("editPhoto").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{byId("previewAvatar").innerHTML='<img alt="Profile photo preview" src="'+reader.result+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'};reader.readAsDataURL(f)});
+(function(){
+ const $=id=>document.getElementById(id);
+ const fields=["editName","editRole","editCompany","editWebsite","editBio","editPhone","editEmail","editFacebook","editInstagram","editWhatsapp","editViber","editLinkedin"];
+ const fallback="index.html#profileEditor";
+ const key="tapcard-joey-profile-v1";
+ const ids={website:"previewWebsite",facebook:"previewFacebook",instagram:"previewInstagram",whatsapp:"previewWhatsapp",viber:"previewViber",linkedin:"previewLinkedin"};
+ function url(v){try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:""}catch(e){return ""}}
+ function digits(v){return String(v||"").replace(/\D/g,"")}
+ function intl(v){let d=digits(v);if(d.startsWith("0"))d="63"+d.slice(1);return d}
+ function setLink(id,value){const a=$(id);if(!a)return;a.href=value||fallback;a.dataset.unpopulated=value?"false":"true";a.setAttribute("aria-label",a.getAttribute("aria-label")+(value?"":" (add link in profile editor)"))}
+ function render(){
+  const name=$("editName").value.trim()||"Your Name";
+  $("previewName").textContent=name;
+  $("previewRole").textContent=$("editRole").value;
+  $("previewCompany").textContent=$("editCompany").value;
+  $("previewBio").textContent=$("editBio").value;
+  const avatar=$("previewAvatar");
+  if(!avatar.querySelector("img"))avatar.textContent=name.split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
+  setLink(ids.website,url($("editWebsite").value));
+  setLink(ids.facebook,url($("editFacebook").value));
+  setLink(ids.instagram,url($("editInstagram").value));
+  const wa=intl($("editWhatsapp").value);
+  setLink(ids.whatsapp,wa?"https://wa.me/"+wa:"");
+  const vb=intl($("editViber").value);
+  setLink(ids.viber,vb?"viber://chat?number=%2B"+vb:"");
+  setLink(ids.linkedin,url($("editLinkedin").value));
+  $("websiteAction").href=url($("editWebsite").value)||fallback;
+  const ph=intl($("editPhone").value);
+  $("callAction").href=ph?"tel:+".concat(ph):fallback;
+  $("websiteAction").dataset.unpopulated=url($("editWebsite").value)?"false":"true";
+  $("callAction").dataset.unpopulated=ph?"false":"true";
+  try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(fields.map(id=>[id,$(id).value]))))}catch(e){}
+ }
+ function restore(){
+  try{const saved=JSON.parse(localStorage.getItem(key)||"{}");fields.forEach(id=>{if(saved[id]!==undefined)$(id).value=saved[id]})}catch(e){}
+  try{const photo=localStorage.getItem(key+"-photo");if(photo)showPhoto(photo)}catch(e){}
+ }
+ function showPhoto(src){
+  const avatar=$("previewAvatar");
+  avatar.innerHTML="";
+  const img=document.createElement("img");
+  img.alt="Joey Garuda profile photo";
+  img.src=src;
+  img.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block";
+  avatar.appendChild(img);
+ }
+ fields.forEach(id=>$(id).addEventListener("input",render));
+ $("editPhoto").addEventListener("change",function(e){
+  const file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  if(!file.type.startsWith("image/")){alert("Please choose an image file.");return}
+  const reader=new FileReader();
+  reader.onerror=()=>alert("Could not read that photo. Please choose it again.");
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const canvas=document.createElement("canvas");
+    const max=640,scale=Math.min(1,max/Math.max(img.width,img.height));
+    canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    const data=canvas.toDataURL("image/jpeg",0.86);
+    showPhoto(data);
+    try{localStorage.setItem(key+"-photo",data)}catch(e){alert("Photo preview loaded, but this browser could not save it.")}
+   };
+   img.onerror=()=>alert("This photo format could not be opened. Try a JPG or PNG.");
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+ restore();render();
+})();
 </script></body></html>
